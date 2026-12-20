@@ -1,0 +1,89 @@
+name = "OrderFreeAccumLoweredCircle"
+defaultTargets = ["ZKFieldOMMAM31CircleLow", "ZKFieldOMMAAccOrder", "ZKFieldOMMAAccH1", "Field"]
+
+[[lean_lib]]
+name = "AccumulatorFit"
+
+[[lean_lib]]
+name = "BalancedE2M1"
+
+[[lean_lib]]
+name = "Field"
+
+[[lean_lib]]
+name = "PrimeFields"
+
+[[lean_lib]]
+name = "Radix16NTT"
+
+[[lean_lib]]
+name = "ZKFieldOMMA"
+
+[[lean_lib]]
+name = "ZKFieldOMMAAccH1"
+
+[[lean_lib]]
+name = "ZKFieldOMMAAccOrder"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31C256CPow"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31C256Defs"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31C256Geo"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31C256Pow"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31CircleBridge"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31CircleDefs"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31CircleDomain"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31CircleExt"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31CircleFFT16"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31CircleFermat"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31CircleGen1"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31CircleGen2"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31CircleGen3"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31CircleGen4"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31CircleGen5"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31CircleGroup"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31CircleLin"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31CircleLow"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31CircleScale"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31CircleVan"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31ParamRoots"

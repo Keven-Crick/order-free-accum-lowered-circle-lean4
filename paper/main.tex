@@ -1,0 +1,115 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.90in,top=0.88in,bottom=0.90in,headheight=19pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage{xurl}
+\usepackage[
+  colorlinks=true,
+  linkcolor=NavyAccent,
+  citecolor=TealAccent,
+  urlcolor=NavyAccent,
+  pdftitle={Order-Free Accumulator Contracts, Lowered 16-Point Circle-FFT Kernels, and Bucket-Exact Bridges in Pure Lean 4},
+  pdfauthor={Keven Crick},
+  pdfsubject={Order-Free Accumulation, Lowered 16-Point Kernel, Mersenne-31 Circle FFT, Exact Integer Accumulation, Pure-Init Lean 4}
+]{hyperref}
+\emergencystretch=2.6em
+
+\definecolor{NavyAccent}{HTML}{1B3B6F}
+\definecolor{TealAccent}{HTML}{0F766E}
+\definecolor{AmberAccent}{HTML}{B45309}
+\definecolor{SlateText}{HTML}{334155}
+\definecolor{TintAmber}{HTML}{FEF7EC}
+\definecolor{RowShade}{HTML}{F8FAFC}
+
+\titleformat{\section}{\large\bfseries\color{NavyAccent}}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{11pt plus 3pt minus 2pt}{5pt plus 1pt}
+\captionsetup{font=small,labelfont={bf,color=NavyAccent},skip=6pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{SlateText}\textit{Order-Free Accumulator Contracts and Lowered Circle-FFT Kernels in Pure Lean 4}}
+\fancyhead[R]{\footnotesize\color{SlateText}Version 1.0.0 --- December 2026}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{NavyAccent!35}\leaders\hrule height \headrulewidth\hfill}}
+
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}[section]
+
+\newtcolorbox{epistemicbox}[1]{
+  colback=TintAmber,
+  colframe=AmberAccent!75,
+  fonttitle=\bfseries\small,
+  title={#1},
+  left=9pt,right=9pt,top=6pt,bottom=6pt,
+  boxrule=0.6pt,arc=2pt
+}
+
+\newcommand{\LeanTag}{\textsf{\scriptsize\color{NavyAccent}[Dual-ISA Lean]}}
+
+\begin{document}
+
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries\color{NavyAccent} Order-Free Accumulator Contracts, Lowered 16-Point Circle-FFT Kernels,\\[4pt]
+  and Bucket-Exact Bridges in Pure Lean 4}\\[11pt]
+  {\large\bfseries Keven Crick}\\[4pt]
+  {\small Independent Researcher \quad $\cdot$ \quad \texttt{kevencrick@icloud.com} \quad $\cdot$ \quad ORCID: \href{https://orcid.org/0009-0005-1705-5205}{\texttt{0009-0005-1705-5205}}}\\[5pt]
+  {\footnotesize Version \texttt{1.0.0} \quad $\cdot$ \quad December 20, 2026 \quad $\cdot$ \quad License: Apache-2.0 \quad $\cdot$ \quad Pure \texttt{Lean~4.37.0} (\texttt{Init} only)}
+\end{center}
+\vspace{6pt}
+
+\begin{abstract}
+\noindent
+We present a self-contained pure-core \texttt{Lean~4.37.0}~\cite{MouraUllrich2021} (\texttt{Init} only, zero \texttt{Mathlib}, zero \texttt{sorry}, zero \texttt{native\_decide}) formalization extending our parametric Mersenne-31 ($p = 2^{31} - 1$) circle-FFT library~\cite{Crick2026paramntt} (cf.~\cite{Habock2024circle}) with three dual-ISA (\texttt{x86\_64} and \texttt{aarch64}) \texttt{leanchecker -{}-fresh} and $7/7$ mutant-audited theorem layers: (1)~\texttt{ZKFieldOMMAM31CircleLow} (freeze \texttt{f8a6e4a4\ldots}) proving that for every $n \le 29$, routing every butterfly fold through the lowered 16-point limb kernel equals the gated circle FFT on canonical inputs with load-bearing range bounds and round-trip inversion; (2)~\texttt{ZKFieldOMMAAccOrder} (freeze \texttt{193b90ba\ldots}) proving that any binary summation tree whose every node applies its own rounding function that is the identity on $[-B, B]$ evaluates the leaf sum exactly whenever every leaf lies in $[-M, M]$ and $M \cdot L \le B$, with sharp counterexample witnesses ($B = 2^8$ exact at $K = 16$, $B = 2^7$ fails); and (3)~\texttt{ZKFieldOMMAAccH1} (freeze \texttt{17417a34\ldots}) bridging this order-free contract to the unmodified \texttt{Field.lean} (\texttt{Exact}) bucket-execution module, replacing sequential \texttt{Exact24} accumulation with an order-free identity window $[-10{,}616{,}832, 10{,}616{,}832]$ and tight window corollaries (\texttt{r13}, \texttt{r256}, \texttt{crt}). \textbf{All theorems apply strictly to the lab-defined models; no claim is made about vendor hardware tensor-core or IMMA behaviour, hardware throughput, or external prover libraries. Priority is unassessed.}
+\end{abstract}
+
+\begin{epistemicbox}{Dual-ISA Verification Matrix and Strict Scope Boundaries}
+\small
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Three Independent Dual-ISA Gates \LeanTag:} Every headline module passed clean builds, standard-axiom audits ($0$ nonstandard axioms), non-vacuity probes, byte-identical cross-ISA \texttt{pp.all} freezes (\texttt{f8a6e4a4\ldots}, \texttt{193b90ba\ldots}, \texttt{17417a34\ldots}), \texttt{leanchecker -{}-fresh} on both \texttt{x86\_64} and \texttt{aarch64}, and $7/7$ semantic/structural mutant suites ($5$ FALSE killed + $2$ TRUE controls built per layer).
+  \item \textbf{Strict Non-Claims:} Covers only the lab-defined circle FFT, lab-defined lowered 16-point kernel, and lab-defined binary-tree accumulator model. \textbf{No claim is made about vendor FP4/IMMA/tensor-core accumulation behaviour, hardware throughput, Circle-STARK/FRI protocols, Stwo, or any external library.} Dated December~20, 2026; \textbf{priority is unassessed}.
+\end{itemize}
+\end{epistemicbox}
+
+\section{Certified Layers}
+\label{sec:layers}
+
+\begin{table}[!htbp]
+\centering
+\caption{Dual-ISA (\texttt{x86\_64} == \texttt{aarch64}) certified layers in \texttt{order-free-accum-lowered-circle-lean4} v1.0.0.}
+\label{tab:layers}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\textwidth}{@{}lll>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Module} & \textbf{Freeze (\texttt{x86}=\texttt{arm})} & \textbf{Mutants} & \textbf{Headline Theorems} \\
+\midrule
+\texttt{ZKFieldOMMAM31CircleLow} & \texttt{f8a6e4a4\ldots} & $7/7$ & \nolinkurl{cFFTL_eq}, \nolinkurl{fftStdL_inv}, \nolinkurl{fftStdL_left}, \nolinkurl{circle_kernel_ranges} ($n \le 29$) \\
+\rowcolor{RowShade}
+\texttt{ZKFieldOMMAAccOrder} & \texttt{193b90ba\ldots} & $7/7$ & \nolinkurl{acc_exact}, \nolinkurl{e2m1_tree_exact16}, \nolinkurl{e2m1_tree_exact128}, \nolinkurl{lowered_acc_exact}, \nolinkurl{acc_spot} \\
+\texttt{ZKFieldOMMAAccH1} + \texttt{Field} & \texttt{17417a34\ldots} & $7/7$ & \nolinkurl{tree_raw}, \nolinkurl{exact24_contract}, \nolinkurl{exact_modT}, \nolinkurl{executeT}, \nolinkurl{r13_exact}/\nolinkurl{r256_exact}/\nolinkurl{crt_exact}, \nolinkurl{r13_spot} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+{\footnotesize\raggedright
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\end{document}

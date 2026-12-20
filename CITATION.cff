@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 library or paper, please cite it as below."
+type: software
+title: "Order-Free Accumulator Contracts, Lowered 16-Point Circle-FFT Kernels, and Bucket-Exact Bridges in Pure Lean 4"
+version: 1.0.0
+date-released: 2026-12-20
+license: Apache-2.0
+repository-code: "https://github.com/Keven-Crick/order-free-accum-lowered-circle-lean4"
+authors:
+  - family-names: Crick
+    given-names: Keven
+    orcid: "https://orcid.org/0009-0005-1705-5205"
+    email: "kevencrick@icloud.com"
+    affiliation: "Independent Researcher"
+keywords:
+  - order-free accumulation
+  - exact integer accumulation
+  - Mersenne-31
+  - circle FFT
+  - Lean 4
+  - formal verification

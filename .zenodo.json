@@ -1,0 +1,22 @@
+{
+  "title": "Order-Free Accumulator Contracts, Lowered 16-Point Circle-FFT Kernels, and Bucket-Exact Bridges in Pure Lean 4",
+  "description": "Version 1.0.0. Self-contained pure-Init Lean 4.37.0 (zero Mathlib, zero sorry, zero native_decide) formalization with three dual-ISA (x86_64 and aarch64) leanchecker --fresh and 7/7 mutant-audited layers: (1) ZKFieldOMMAM31CircleLow (freeze f8a6e4a4) proving lowered 16-point limb-kernel equivalence and round-trip inversion for the lab-defined Mersenne-31 circle FFT for all n <= 29; (2) ZKFieldOMMAAccOrder (freeze 193b90ba) proving any per-node-rounded binary summation tree that is the identity on [-B, B] is exact whenever M*L <= B, with sharp witness acc_spot; and (3) ZKFieldOMMAAccH1 (freeze 17417a34) bridging this order-free contract to unmodified Field.lean (Exact.exact_modT / Exact.executeT) with window corollaries (r13, r256, crt) and sharp witness r13_spot. Covers lab-defined models only; no vendor hardware or throughput claims. Priority is unassessed.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Crick, Keven",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0005-1705-5205"
+    }
+  ],
+  "license": "apache-2.0",
+  "version": "1.0.0",
+  "keywords": [
+    "order-free accumulation",
+    "Mersenne-31",
+    "circle FFT",
+    "Lean 4",
+    "formal verification"
+  ]
+}
