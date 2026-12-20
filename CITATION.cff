@@ -4,6 +4,7 @@ type: software
 title: "Order-Free Accumulator Contracts, Lowered 16-Point Circle-FFT Kernels, and Bucket-Exact Bridges in Pure Lean 4"
 version: 1.0.0
 date-released: 2026-12-20
+doi: "10.5281/zenodo.25443876"
 license: Apache-2.0
 repository-code: "https://github.com/Keven-Crick/order-free-accum-lowered-circle-lean4"
 authors:
